@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inventory Pro - All Transfers</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#380d00",
+                    "on-primary-fixed-variant": "#173bab",
+                    "on-secondary-fixed": "#0e1d2b",
+                    "on-tertiary-container": "#ffa583",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#1e40af",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#0b1c30",
+                    "surface-variant": "#d3e4fe",
+                    "on-primary-fixed": "#001453",
+                    "surface-container-low": "#eff4ff",
+                    "outline": "#757684",
+                    "background": "#f8f9ff",
+                    "secondary": "#516070",
+                    "surface-tint": "#3755c3",
+                    "primary-fixed": "#dde1ff",
+                    "surface-dim": "#cbdbf5",
+                    "surface-container": "#e5eeff",
+                    "surface-container-high": "#dce9ff",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-primary": "#b8c4ff",
+                    "on-background": "#0b1c30",
+                    "on-primary-container": "#a8b8ff",
+                    "error": "#ba1a1a",
+                    "secondary-container": "#d5e4f8",
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#444653",
+                    "primary-fixed-dim": "#b8c4ff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c4c5d5",
+                    "tertiary-fixed": "#ffdbce",
+                    "surface-bright": "#f8f9ff",
+                    "inverse-surface": "#213145",
+                    "tertiary-container": "#872d00",
+                    "surface": "#f8f9ff",
+                    "surface-container-highest": "#d3e4fe",
+                    "secondary-fixed": "#d5e4f8",
+                    "on-secondary-container": "#576676",
+                    "primary": "#00288e",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#b9c8db",
+                    "tertiary": "#611e00",
+                    "on-tertiary-fixed-variant": "#802a00",
+                    "on-secondary-fixed-variant": "#3a4858"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-margin": "24px",
+                    "sidebar-width": "260px",
+                    "unit": "4px",
+                    "table-row-height": "48px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display": ["Inter"],
+                    "table-header": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "table-header": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["13px", {"lineHeight": "18px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md h-screen overflow-hidden flex">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col z-20 transition-transform duration-300 md:translate-x-0 -translate-x-full" id="mobile-sidebar">
+<!-- Header -->
+<div class="h-16 flex items-center px-gutter border-b border-outline-variant/30">
+<div class="w-8 h-8 rounded bg-primary/10 flex items-center justify-center mr-3">
+<img alt="Company Logo" class="w-6 h-6 object-contain" data-alt="A clean, modern corporate logo icon for an inventory management system, utilizing primary blue tones on a white background, sharp geometric shapes indicating logistics or movement, high resolution, minimalist." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD22chZW1OnCJ9ZiH8CATJ8O2IRsA8l58Mlp9HgEFtimBX0hKGd4uz7NgpBa3fjonZEUt80ds9pUU86EtkO2gxv_7pKkjVf0rkm6khIsVRvOqeyh-glTUbq8d8GNrRrED_t1tmAd03_xYuJF4nd-e_MX70vOb7rSyrHyp5K1Daxf4CUf9oZlIPXS6-UfEmiQsmvud1fEKGadUq-xyrYw_JW8SMQifyCgtAqCh7AAVx653XTf7yHShlx"/>
+</div>
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary dark:text-inverse-primary tracking-tight">Inventory Pro</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Enterprise System</p>
+</div>
+</div>
+<!-- Main Tabs -->
+<div class="flex-1 py-4 px-3 space-y-1 overflow-y-auto">
+<a class="flex items-center px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-150 group" href="#">
+<span class="material-symbols-outlined mr-3 text-on-surface-variant/70 group-hover:text-primary transition-colors">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center px-3 py-2.5 rounded-lg text-primary dark:text-inverse-primary font-bold border-l-4 border-primary dark:border-inverse-primary bg-secondary-container/50 dark:bg-secondary/20 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined mr-3" style="font-variation-settings: 'FILL' 1;">swap_horiz</span>
+<span class="font-body-md text-body-md">All Transfers</span>
+</a>
+<a class="flex items-center px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-150 group" href="#">
+<span class="material-symbols-outlined mr-3 text-on-surface-variant/70 group-hover:text-primary transition-colors">add_circle</span>
+<span class="font-body-md text-body-md">Create Transfer</span>
+</a>
+</div>
+<!-- Footer Tabs -->
+<div class="p-3 border-t border-outline-variant/30 space-y-1">
+<a class="flex items-center px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container transition-colors duration-150 group" href="#">
+<span class="material-symbols-outlined mr-3 text-on-surface-variant/70 group-hover:text-primary">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+<a class="flex items-center px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container transition-colors duration-150 group" href="#">
+<span class="material-symbols-outlined mr-3 text-on-surface-variant/70 group-hover:text-primary">help</span>
+<span class="font-body-md text-body-md">Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-[260px] h-full overflow-hidden relative">
+<!-- TopAppBar -->
+<header class="h-16 px-gutter bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex justify-between items-center shrink-0 z-10 w-full">
+<div class="flex items-center gap-4">
+<button class="md:hidden p-2 text-on-surface-variant hover:text-primary transition-colors" onclick="document.getElementById('mobile-sidebar').classList.toggle('-translate-x-full')">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="md:hidden">
+<span class="font-headline-md text-headline-md font-bold text-on-surface dark:text-inverse-on-surface">Inventory Pro</span>
+</div>
+<!-- Search bar (on_right conceptually, pushing to right via ml-auto on the next block) -->
+</div>
+<div class="flex items-center gap-2 ml-auto">
+<div class="relative hidden sm:block mr-4">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/50 text-sm">search</span>
+<input class="pl-9 pr-4 py-1.5 h-10 w-64 bg-surface-container-low border border-outline-variant/50 rounded text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="Global search..." type="text"/>
+</div>
+<button class="p-2 rounded-full text-on-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-opacity duration-200 hover:bg-surface-container-low" title="Notifications">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 rounded-full text-on-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-opacity duration-200 hover:bg-surface-container-low mr-2" title="Help">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-px bg-outline-variant/30 mx-1"></div>
+<button class="flex items-center gap-2 p-1.5 pr-3 rounded-full hover:bg-surface-container-low transition-colors ml-2 cursor-pointer transition-opacity duration-200">
+<img alt="User Avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant/20" data-alt="Professional corporate headshot of an enterprise user, neutral background, bright even lighting, high quality, small circular avatar size." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHPhbsOItNj2uYvwROwRXEmGTr2LnJf4TPMRdjANYec9n-9lnVOJgm3UgR1_4C0HU4Xuuz5wGK9wHVJeazjBxCfTFRU20rl8eA-Zn49QE0bmBkoPCumohYxwXeJEt9Rm0ypclOUZHukBkb6p3HzdfgKSnBHh_ujpWMvazMZ5bmZlP41_Npiuv-cEc8dVIO2dSn9rF3RxSs7XMzQrAstR1W12PlUohXcVkR9a695sr_BPiAY3ftvZJ5"/>
+<span class="font-label-md text-label-md text-on-surface-variant hidden md:block">Profile</span>
+<span class="material-symbols-outlined text-on-surface-variant/50 text-sm hidden md:block">expand_more</span>
+</button>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 overflow-y-auto p-4 md:p-container-margin bg-background relative z-0">
+<div class="max-w-[1600px] mx-auto w-full space-y-6">
+<!-- Page Header & Actions -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h2 class="font-display text-display text-on-surface mb-1">All Transfers</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage and track inventory movements across all locations.</p>
+</div>
+<div class="flex gap-3">
+<button class="h-10 px-4 flex items-center justify-center gap-2 bg-surface-container-lowest border border-outline-variant text-on-surface rounded font-label-md text-label-md hover:bg-surface-container-low transition-colors shadow-sm focus:ring-2 focus:ring-primary focus:ring-offset-1 focus:outline-none">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                            Export
+                        </button>
+<button class="h-10 px-4 flex items-center justify-center gap-2 bg-primary text-on-primary rounded font-label-md text-label-md hover:bg-primary/90 transition-colors shadow-sm focus:ring-2 focus:ring-primary focus:ring-offset-1 focus:outline-none">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                            New Transfer
+                        </button>
+</div>
+</div>
+<!-- Filters & Controls Bar -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/50 p-4 shadow-sm flex flex-col lg:flex-row gap-4 items-end lg:items-center justify-between">
+<div class="flex flex-wrap gap-4 w-full lg:w-auto">
+<!-- Search -->
+<div class="flex-1 min-w-[200px] relative">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider">Search</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/50 text-[18px]">search</span>
+<input class="w-full pl-9 pr-3 h-10 bg-background border border-outline-variant/60 rounded text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="Search ID or Item..." type="text"/>
+</div>
+</div>
+<!-- Status Filter -->
+<div class="w-full sm:w-[160px]">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider">Status</label>
+<div class="relative">
+<select class="w-full pl-3 pr-8 h-10 bg-background border border-outline-variant/60 rounded text-body-md appearance-none focus:border-primary focus:ring-1 focus:ring-primary outline-none cursor-pointer">
+<option value="">All Statuses</option>
+<option value="pending">Pending</option>
+<option value="in_transit">In Transit</option>
+<option value="completed">Completed</option>
+<option value="cancelled">Cancelled</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant/50 pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Location Filter -->
+<div class="w-full sm:w-[180px]">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider">Location</label>
+<div class="relative">
+<select class="w-full pl-3 pr-8 h-10 bg-background border border-outline-variant/60 rounded text-body-md appearance-none focus:border-primary focus:ring-1 focus:ring-primary outline-none cursor-pointer">
+<option value="">All Locations</option>
+<option value="wh_main">Main Warehouse</option>
+<option value="dist_east">East Distribution</option>
+<option value="dist_west">West Distribution</option>
+<option value="store_01">Retail Store 01</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant/50 pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="font-body-md text-body-md text-sm">Showing 1-8 of 124</span>
+<div class="flex border border-outline-variant/60 rounded overflow-hidden">
+<button class="p-1 hover:bg-surface-container-low transition-colors" disabled=""><span class="material-symbols-outlined text-[20px] opacity-50">chevron_left</span></button>
+<div class="w-px bg-outline-variant/60"></div>
+<button class="p-1 hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined text-[20px]">chevron_right</span></button>
+</div>
+</div>
+</div>
+<!-- Data Table -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/50 shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[900px]">
+<thead class="bg-surface-bright border-b border-outline-variant/60">
+<tr>
+<th class="px-4 py-3 font-table-header text-table-header text-on-surface-variant uppercase whitespace-nowrap cursor-pointer hover:text-on-surface transition-colors group w-24">
+<div class="flex items-center gap-1">Transfer ID <span class="material-symbols-outlined text-[14px] opacity-0 group-hover:opacity-100 transition-opacity">arrow_downward</span></div>
+</th>
+<th class="px-4 py-3 font-table-header text-table-header text-on-surface-variant uppercase whitespace-nowrap cursor-pointer hover:text-on-surface transition-colors group">
+<div class="flex items-center gap-1">Item Name</div>
+</th>
+<th class="px-4 py-3 font-table-header text-table-header text-on-surface-variant uppercase whitespace-nowrap text-right w-24">
+                                        Qty
+                                    </th>
+<th class="px-4 py-3 font-table-header text-table-header text-on-surface-variant uppercase whitespace-nowrap">
+                                        Source
+                                    </th>
+<th class="px-4 py-3 font-table-header text-table-header text-on-surface-variant uppercase whitespace-nowrap">
+                                        Destination
+                                    </th>
+<th class="px-4 py-3 font-table-header text-table-header text-on-surface-variant uppercase whitespace-nowrap cursor-pointer hover:text-on-surface transition-colors group w-32">
+<div class="flex items-center gap-1">Date</div>
+</th>
+<th class="px-4 py-3 font-table-header text-table-header text-on-surface-variant uppercase whitespace-nowrap w-32">
+                                        Status
+                                    </th>
+<th class="px-4 py-3 font-table-header text-table-header text-on-surface-variant uppercase whitespace-nowrap text-right w-32">
+                                        Actions
+                                    </th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30 bg-surface-container-lowest">
+<!-- Row 1 -->
+<tr class="h-table-row hover:bg-surface-container-low transition-colors group">
+<td class="px-4 py-2 font-label-md text-label-md text-primary">TR-8492</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface font-medium">Dell Latitude 5420 Laptop</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface text-right">45</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">Main Warehouse</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">East Distribution</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">Oct 24, 2023</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold tracking-wide bg-surface-tint/10 text-surface-tint border border-surface-tint/20">IN TRANSIT</span>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="flex justify-end gap-3 opacity-0 group-hover:opacity-100 transition-opacity focus-within:opacity-100">
+<button class="text-primary hover:text-primary/80 font-label-md text-label-md transition-colors focus:outline-none focus:underline">View</button>
+<button class="text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors focus:outline-none focus:underline">Update</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="h-table-row hover:bg-surface-container-low transition-colors group">
+<td class="px-4 py-2 font-label-md text-label-md text-primary">TR-8491</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface font-medium">Ergonomic Office Chair V2</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface text-right">120</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">Supplier Hub A</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">Main Warehouse</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">Oct 24, 2023</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold tracking-wide bg-green-100 text-green-800 border border-green-200">COMPLETED</span>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="flex justify-end gap-3 opacity-0 group-hover:opacity-100 transition-opacity focus-within:opacity-100">
+<button class="text-primary hover:text-primary/80 font-label-md text-label-md transition-colors focus:outline-none focus:underline">View</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="h-table-row hover:bg-surface-container-low transition-colors group bg-surface-container-low/30">
+<td class="px-4 py-2 font-label-md text-label-md text-primary">TR-8490</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface font-medium flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error inline-block"></span>
+                                        Logitech MX Master 3S
+                                    </td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface text-right">15</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">West Distribution</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">Retail Store 01</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">Oct 23, 2023</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold tracking-wide bg-error-container text-on-error-container border border-error-container">DELAYED</span>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="flex justify-end gap-3 opacity-0 group-hover:opacity-100 transition-opacity focus-within:opacity-100">
+<button class="text-primary hover:text-primary/80 font-label-md text-label-md transition-colors focus:outline-none focus:underline">View</button>
+<button class="text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors focus:outline-none focus:underline">Update</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="h-table-row hover:bg-surface-container-low transition-colors group">
+<td class="px-4 py-2 font-label-md text-label-md text-primary">TR-8489</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface font-medium">Standing Desk Frame (Dual Motor)</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface text-right">8</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">Main Warehouse</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">West Distribution</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">Oct 23, 2023</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold tracking-wide bg-orange-100 text-orange-800 border border-orange-200">PENDING</span>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="flex justify-end gap-3 opacity-0 group-hover:opacity-100 transition-opacity focus-within:opacity-100">
+<button class="text-primary hover:text-primary/80 font-label-md text-label-md transition-colors focus:outline-none focus:underline">View</button>
+<button class="text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors focus:outline-none focus:underline">Update</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="h-table-row hover:bg-surface-container-low transition-colors group">
+<td class="px-4 py-2 font-label-md text-label-md text-primary">TR-8488</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface font-medium">Cat6 Ethernet Cable (1000ft spool)</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface text-right">3</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">Supplier Hub C</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">Main Warehouse</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">Oct 22, 2023</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold tracking-wide bg-surface-tint/10 text-surface-tint border border-surface-tint/20">IN TRANSIT</span>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="flex justify-end gap-3 opacity-0 group-hover:opacity-100 transition-opacity focus-within:opacity-100">
+<button class="text-primary hover:text-primary/80 font-label-md text-label-md transition-colors focus:outline-none focus:underline">View</button>
+<button class="text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors focus:outline-none focus:underline">Update</button>
+</div>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="h-table-row hover:bg-surface-container-low transition-colors group">
+<td class="px-4 py-2 font-label-md text-label-md text-primary">TR-8487</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface font-medium">UWB Tracking Tags (Pack of 50)</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface text-right">20</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">East Distribution</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">Retail Store 02</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">Oct 22, 2023</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold tracking-wide bg-green-100 text-green-800 border border-green-200">COMPLETED</span>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="flex justify-end gap-3 opacity-0 group-hover:opacity-100 transition-opacity focus-within:opacity-100">
+<button class="text-primary hover:text-primary/80 font-label-md text-label-md transition-colors focus:outline-none focus:underline">View</button>
+</div>
+</td>
+</tr>
+<!-- Row 7 -->
+<tr class="h-table-row hover:bg-surface-container-low transition-colors group">
+<td class="px-4 py-2 font-label-md text-label-md text-primary">TR-8486</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface font-medium">Cisco Meraki MR46 AP</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface text-right">12</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">Main Warehouse</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">West Distribution</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">Oct 21, 2023</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold tracking-wide bg-gray-100 text-gray-600 border border-gray-200">CANCELLED</span>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="flex justify-end gap-3 opacity-0 group-hover:opacity-100 transition-opacity focus-within:opacity-100">
+<button class="text-primary hover:text-primary/80 font-label-md text-label-md transition-colors focus:outline-none focus:underline">View</button>
+</div>
+</td>
+</tr>
+<!-- Row 8 -->
+<tr class="h-table-row hover:bg-surface-container-low transition-colors group">
+<td class="px-4 py-2 font-label-md text-label-md text-primary">TR-8485</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface font-medium">Samsung 27" 4K Monitor</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface text-right">30</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">Supplier Hub A</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">Main Warehouse</td>
+<td class="px-4 py-2 font-body-md text-body-md text-on-surface-variant">Oct 20, 2023</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold tracking-wide bg-green-100 text-green-800 border border-green-200">COMPLETED</span>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="flex justify-end gap-3 opacity-0 group-hover:opacity-100 transition-opacity focus-within:opacity-100">
+<button class="text-primary hover:text-primary/80 font-label-md text-label-md transition-colors focus:outline-none focus:underline">View</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

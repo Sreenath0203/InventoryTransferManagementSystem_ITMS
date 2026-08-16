@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard - Inventory Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed": "#380d00",
+                      "on-primary-fixed-variant": "#173bab",
+                      "on-secondary-fixed": "#0e1d2b",
+                      "on-tertiary-container": "#ffa583",
+                      "error-container": "#ffdad6",
+                      "primary-container": "#1e40af",
+                      "tertiary-fixed-dim": "#ffb59a",
+                      "on-error-container": "#93000a",
+                      "on-surface": "#0b1c30",
+                      "surface-variant": "#d3e4fe",
+                      "on-primary-fixed": "#001453",
+                      "surface-container-low": "#eff4ff",
+                      "outline": "#757684",
+                      "background": "#f8f9ff",
+                      "secondary": "#516070",
+                      "surface-tint": "#3755c3",
+                      "primary-fixed": "#dde1ff",
+                      "surface-dim": "#cbdbf5",
+                      "surface-container": "#e5eeff",
+                      "surface-container-high": "#dce9ff",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-primary": "#b8c4ff",
+                      "on-background": "#0b1c30",
+                      "on-primary-container": "#a8b8ff",
+                      "error": "#ba1a1a",
+                      "secondary-container": "#d5e4f8",
+                      "on-error": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "on-surface-variant": "#444653",
+                      "primary-fixed-dim": "#b8c4ff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#c4c5d5",
+                      "tertiary-fixed": "#ffdbce",
+                      "surface-bright": "#f8f9ff",
+                      "inverse-surface": "#213145",
+                      "tertiary-container": "#872d00",
+                      "surface": "#f8f9ff",
+                      "surface-container-highest": "#d3e4fe",
+                      "secondary-fixed": "#d5e4f8",
+                      "on-secondary-container": "#576676",
+                      "primary": "#00288e",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#b9c8db",
+                      "tertiary": "#611e00",
+                      "on-tertiary-fixed-variant": "#802a00",
+                      "on-secondary-fixed-variant": "#3a4858"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "container-margin": "24px",
+                      "sidebar-width": "260px",
+                      "unit": "4px",
+                      "table-row-height": "48px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "display": [
+                              "Inter"
+                      ],
+                      "table-header": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "11px",
+                              {
+                                      "lineHeight": "14px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display": [
+                              "30px",
+                              {
+                                      "lineHeight": "38px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "table-header": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen overflow-x-hidden flex">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-lowest border-r border-outline-variant fixed left-0 top-0 h-full w-[260px] flex flex-col z-20">
+<div class="p-gutter border-b border-outline-variant/50">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 rounded-DEFAULT bg-primary flex items-center justify-center text-on-primary font-bold">
+                    IP
+                </div>
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary m-0 p-0 leading-none">Inventory Pro</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Enterprise System</p>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto py-4 px-2 space-y-1">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT transition-colors duration-150 text-primary font-bold border-l-4 border-primary bg-secondary-container/50" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT transition-colors duration-150 text-on-surface-variant hover:bg-surface-container border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">swap_horiz</span>
+<span class="font-body-md text-body-md">All Transfers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT transition-colors duration-150 text-on-surface-variant hover:bg-surface-container border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-body-md text-body-md">Create Transfer</span>
+</a>
+</div>
+<div class="p-2 border-t border-outline-variant/50 space-y-1 mt-auto">
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT transition-colors duration-150 text-on-surface-variant hover:bg-surface-container border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT transition-colors duration-150 text-on-surface-variant hover:bg-surface-container border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-md text-body-md">Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-[260px] flex flex-col min-h-screen relative">
+<!-- TopAppBar -->
+<header class="bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center h-16 px-gutter sticky top-0 z-10 w-full">
+<div class="flex items-center">
+<!-- Branding hidden on desktop as it's in sidebar, but kept for semantic structure if needed -->
+<span class="font-headline-md text-headline-md font-bold text-on-surface hidden">Inventory Pro</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface rounded-DEFAULT border-outline-variant/50 focus:border-primary focus:ring-1 focus:ring-primary text-sm w-64 text-on-surface" placeholder="Search inventory..." type="text"/>
+</div>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-opacity duration-200 cursor-pointer rounded-full hover:bg-surface-container-high relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border border-surface-container-lowest"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-opacity duration-200 cursor-pointer rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-1"></div>
+<button class="flex items-center gap-2 hover:bg-surface-container-high p-1 pr-3 rounded-full transition-colors cursor-pointer">
+<img alt="User Avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a corporate inventory manager in a bright modern office setting. The individual is wearing smart business casual attire. Lighting is clean and natural, reflecting a modern enterprise light-mode aesthetic with cool tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCs_jJ75MGZ0d1QkXQSxFnLDfWFkBDXj-lHX3LCMAjUz8R5dzxdPLcKUsA6awacpcjhHzYn6OpOYol5du8WC9XtSgTYO740Ee4z-OxYdKPjnD9vETotd1GDscIS__gRXWteIcYSRPPUbYAqX1FwUD_35lVLr15N_4Im4BnxqZuX0_rataRc7AvcK4ThkUnLbpel3ntJYReRSjjx_Pe4Pay84F41UtOrHDAV26pnlxc613Z3b5eHmCOT"/>
+<span class="font-label-md text-label-md text-on-surface font-medium hidden md:block">Profile</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm hidden md:block">expand_more</span>
+</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 p-container-margin max-w-[1600px] w-full mx-auto">
+<div class="mb-8">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Dashboard Overview</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Real-time metrics for inventory movements and transfer statuses.</p>
+</div>
+<!-- Metrics Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+<!-- Total Transfers -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-primary/5 rounded-full group-hover:bg-primary/10 transition-colors"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Total Transfers</p>
+<h3 class="font-display text-display text-on-surface">1,248</h3>
+</div>
+<div class="p-2 bg-surface-container-high rounded-DEFAULT text-primary">
+<span class="material-symbols-outlined">sync_alt</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-sm relative z-10">
+<span class="material-symbols-outlined text-[16px] text-[#16a34a]">trending_up</span>
+<span class="text-[#16a34a] font-medium">+12.5%</span>
+<span class="text-on-surface-variant text-xs ml-1">vs last month</span>
+</div>
+</div>
+<!-- Pending -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-[#eab308]/5 rounded-full group-hover:bg-[#eab308]/10 transition-colors"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Pending</p>
+<h3 class="font-display text-display text-on-surface">156</h3>
+</div>
+<div class="p-2 bg-[#fef08a] rounded-DEFAULT text-[#854d0e]">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-sm relative z-10">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">trending_flat</span>
+<span class="text-on-surface-variant font-medium">0.0%</span>
+<span class="text-on-surface-variant text-xs ml-1">vs last month</span>
+</div>
+</div>
+<!-- In Transit -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-[#3b82f6]/5 rounded-full group-hover:bg-[#3b82f6]/10 transition-colors"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">In Transit</p>
+<h3 class="font-display text-display text-on-surface">89</h3>
+</div>
+<div class="p-2 bg-[#bfdbfe] rounded-DEFAULT text-[#1e40af]">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-sm relative z-10">
+<span class="material-symbols-outlined text-[16px] text-[#16a34a]">trending_up</span>
+<span class="text-[#16a34a] font-medium">+5.2%</span>
+<span class="text-on-surface-variant text-xs ml-1">vs last month</span>
+</div>
+</div>
+<!-- Completed -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-[#22c55e]/5 rounded-full group-hover:bg-[#22c55e]/10 transition-colors"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Completed</p>
+<h3 class="font-display text-display text-on-surface">982</h3>
+</div>
+<div class="p-2 bg-[#bbf7d0] rounded-DEFAULT text-[#166534]">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-sm relative z-10">
+<span class="material-symbols-outlined text-[16px] text-[#16a34a]">trending_up</span>
+<span class="text-[#16a34a] font-medium">+18.1%</span>
+<span class="text-on-surface-variant text-xs ml-1">vs last month</span>
+</div>
+</div>
+<!-- Failed -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-error/5 rounded-full group-hover:bg-error/10 transition-colors"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Failed</p>
+<h3 class="font-display text-display text-on-surface">21</h3>
+</div>
+<div class="p-2 bg-error-container rounded-DEFAULT text-on-error-container">
+<span class="material-symbols-outlined">error</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-sm relative z-10">
+<span class="material-symbols-outlined text-[16px] text-error">trending_down</span>
+<span class="text-error font-medium">-2.4%</span>
+<span class="text-on-surface-variant text-xs ml-1">vs last month</span>
+</div>
+</div>
+</div>
+<!-- Charts Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+<!-- Bar Chart: Transfer Status -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Transfer Status Distribution</h3>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="relative h-64 w-full">
+<canvas id="statusChart"></canvas>
+</div>
+</div>
+<!-- Line Chart: Transfer Trends -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Transfer Trends (30 Days)</h3>
+<div class="flex gap-2">
+<button class="px-3 py-1 text-xs font-medium bg-surface-container-high text-on-surface rounded-DEFAULT hover:bg-surface-variant transition-colors">Weekly</button>
+<button class="px-3 py-1 text-xs font-medium bg-primary text-on-primary rounded-DEFAULT shadow-sm">Monthly</button>
+</div>
+</div>
+<div class="relative h-64 w-full">
+<canvas id="trendChart"></canvas>
+</div>
+</div>
+</div>
+<!-- Recent Activity Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm overflow-hidden mb-8">
+<div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<h3 class="font-headline-md text-headline-md text-on-surface">Recent Transfers</h3>
+<a class="text-primary hover:text-primary-container font-medium text-sm flex items-center gap-1 transition-colors" href="#">
+                        View All <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#F8FAFC] border-b border-outline-variant">
+<th class="font-table-header text-table-header text-on-surface-variant px-6 py-3 uppercase tracking-wider">Transfer ID</th>
+<th class="font-table-header text-table-header text-on-surface-variant px-6 py-3 uppercase tracking-wider">Item Details</th>
+<th class="font-table-header text-table-header text-on-surface-variant px-6 py-3 uppercase tracking-wider">Route</th>
+<th class="font-table-header text-table-header text-on-surface-variant px-6 py-3 uppercase tracking-wider">Status</th>
+<th class="font-table-header text-table-header text-on-surface-variant px-6 py-3 uppercase tracking-wider text-right">Date</th>
+<th class="px-6 py-3"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#F1F5F9]">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors h-table-row-height group">
+<td class="px-6 py-3 font-medium text-on-surface font-mono text-sm">TRX-9402</td>
+<td class="px-6 py-3 text-on-surface font-body-md">High-Performance Server Rack</td>
+<td class="px-6 py-3 text-on-surface-variant text-sm flex items-center gap-2">
+<span>Warehouse A</span>
+<span class="material-symbols-outlined text-[16px] text-outline">arrow_right_alt</span>
+<span>Data Center 1</span>
+</td>
+<td class="px-6 py-3">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#bfdbfe] text-[#1e40af]">
+                                        In Transit
+                                    </span>
+</td>
+<td class="px-6 py-3 text-on-surface-variant text-sm text-right font-mono">Oct 24, 14:30</td>
+<td class="px-6 py-3 text-right">
+<button class="text-outline hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors h-table-row-height group">
+<td class="px-6 py-3 font-medium text-on-surface font-mono text-sm">TRX-9401</td>
+<td class="px-6 py-3 text-on-surface font-body-md">Enterprise Networking Switch (48-port)</td>
+<td class="px-6 py-3 text-on-surface-variant text-sm flex items-center gap-2">
+<span>Supplier HQ</span>
+<span class="material-symbols-outlined text-[16px] text-outline">arrow_right_alt</span>
+<span>Warehouse B</span>
+</td>
+<td class="px-6 py-3">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#fef08a] text-[#854d0e]">
+                                        Pending
+                                    </span>
+</td>
+<td class="px-6 py-3 text-on-surface-variant text-sm text-right font-mono">Oct 24, 11:15</td>
+<td class="px-6 py-3 text-right">
+<button class="text-outline hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors h-table-row-height group">
+<td class="px-6 py-3 font-medium text-on-surface font-mono text-sm">TRX-9399</td>
+<td class="px-6 py-3 text-on-surface font-body-md">Cooling Units Type-C</td>
+<td class="px-6 py-3 text-on-surface-variant text-sm flex items-center gap-2">
+<span>Facility North</span>
+<span class="material-symbols-outlined text-[16px] text-outline">arrow_right_alt</span>
+<span>Data Center 2</span>
+</td>
+<td class="px-6 py-3">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#bbf7d0] text-[#166534]">
+                                        Completed
+                                    </span>
+</td>
+<td class="px-6 py-3 text-on-surface-variant text-sm text-right font-mono">Oct 23, 16:45</td>
+<td class="px-6 py-3 text-right">
+<button class="text-outline hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors h-table-row-height group">
+<td class="px-6 py-3 font-medium text-on-surface font-mono text-sm">TRX-9398</td>
+<td class="px-6 py-3 text-on-surface font-body-md">Backup Power Generators</td>
+<td class="px-6 py-3 text-on-surface-variant text-sm flex items-center gap-2">
+<span>Warehouse A</span>
+<span class="material-symbols-outlined text-[16px] text-outline">arrow_right_alt</span>
+<span>Facility East</span>
+</td>
+<td class="px-6 py-3">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-error-container text-on-error-container">
+                                        Failed
+                                    </span>
+</td>
+<td class="px-6 py-3 text-on-surface-variant text-sm text-right font-mono">Oct 23, 09:20</td>
+<td class="px-6 py-3 text-right">
+<button class="text-outline hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low transition-colors h-table-row-height group">
+<td class="px-6 py-3 font-medium text-on-surface font-mono text-sm">TRX-9395</td>
+<td class="px-6 py-3 text-on-surface font-body-md">Fiber Optic Cable Spools (10km)</td>
+<td class="px-6 py-3 text-on-surface-variant text-sm flex items-center gap-2">
+<span>Supplier HQ</span>
+<span class="material-symbols-outlined text-[16px] text-outline">arrow_right_alt</span>
+<span>Warehouse C</span>
+</td>
+<td class="px-6 py-3">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#bbf7d0] text-[#166534]">
+                                        Completed
+                                    </span>
+</td>
+<td class="px-6 py-3 text-on-surface-variant text-sm text-right font-mono">Oct 22, 14:10</td>
+<td class="px-6 py-3 text-right">
+<button class="text-outline hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+</div>
+<!-- Chart.js Initialization -->
+<script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Setup Chart Defaults for consistent styling
+            Chart.defaults.font.family = "'Inter', sans-serif";
+            Chart.defaults.color = '#757684'; // outline color
+            Chart.defaults.scale.grid.color = '#F1F5F9'; // subtle grid lines
+
+            // Status Bar Chart
+            const ctxStatus = document.getElementById('statusChart').getContext('2d');
+            new Chart(ctxStatus, {
+                type: 'bar',
+                data: {
+                    labels: ['Pending', 'In Transit', 'Completed', 'Failed'],
+                    datasets: [{
+                        label: 'Transfers',
+                        data: [156, 89, 982, 21],
+                        backgroundColor: [
+                            '#fef08a', // yellow-200
+                            '#bfdbfe', // blue-200
+                            '#bbf7d0', // green-200
+                            '#ffdad6'  // error-container
+                        ],
+                        borderColor: [
+                            '#eab308', // yellow-500
+                            '#3b82f6', // blue-500
+                            '#22c55e', // green-500
+                            '#ba1a1a'  // error
+                        ],
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: '#213145', // inverse-surface
+                            titleColor: '#ffffff',
+                            bodyColor: '#ffffff',
+                            padding: 10,
+                            cornerRadius: 4,
+                            displayColors: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                drawBorder: false,
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false,
+                                drawBorder: false
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Trend Line Chart
+            const ctxTrend = document.getElementById('trendChart').getContext('2d');
+            
+            // Create gradient for line chart
+            const gradient = ctxTrend.createLinearGradient(0, 0, 0, 300);
+            gradient.addColorStop(0, 'rgba(30, 64, 175, 0.2)'); // primary-container
+            gradient.addColorStop(1, 'rgba(30, 64, 175, 0)');
+
+            new Chart(ctxTrend, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                    datasets: [{
+                        label: 'Total Transfers',
+                        data: [280, 310, 295, 363],
+                        borderColor: '#00288e', // primary
+                        backgroundColor: gradient,
+                        borderWidth: 2,
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#ffffff',
+                        pointBorderColor: '#00288e',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: '#213145', // inverse-surface
+                            titleColor: '#ffffff',
+                            bodyColor: '#ffffff',
+                            padding: 10,
+                            cornerRadius: 4,
+                            displayColors: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            suggestedMin: 200,
+                            grid: {
+                                drawBorder: false,
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false,
+                                drawBorder: false
+                            }
+                        }
+                    },
+                    interaction: {
+                        intersect: false,
+                        mode: 'index',
+                    },
+                }
+            });
+        });
+    </script>
+</body></html>

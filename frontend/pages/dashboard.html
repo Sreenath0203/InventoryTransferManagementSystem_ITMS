@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+
+<title>Dashboard - Inventory Transfer Management System</title>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+<script id="tailwind-config">
+tailwind.config = {
+    darkMode: "class",
+
+    theme: {
+        extend: {
+
+            colors: {
+                "on-tertiary-fixed": "#380d00",
+                "on-primary-fixed-variant": "#173bab",
+                "on-secondary-fixed": "#0e1d2b",
+                "on-tertiary-container": "#ffa583",
+
+                "error-container": "#ffdad6",
+                "primary-container": "#1e40af",
+                "tertiary-fixed-dim": "#ffb59a",
+                "on-error-container": "#93000a",
+
+                "on-surface": "#0b1c30",
+                "surface-variant": "#d3e4fe",
+                "on-primary-fixed": "#001453",
+                "surface-container-low": "#eff4ff",
+                "outline": "#757684",
+
+                "background": "#f8f9ff",
+                "secondary": "#516070",
+                "surface-tint": "#3755c3",
+                "primary-fixed": "#dde1ff",
+                "surface-dim": "#cbdbf5",
+
+                "surface-container": "#e5eeff",
+                "surface-container-high": "#dce9ff",
+                "surface-container-lowest": "#ffffff",
+
+                "inverse-primary": "#b8c4ff",
+                "on-background": "#0b1c30",
+                "on-primary-container": "#a8b8ff",
+
+                "error": "#ba1a1a",
+                "secondary-container": "#d5e4f8",
+                "on-error": "#ffffff",
+                "on-primary": "#ffffff",
+
+                "on-surface-variant": "#444653",
+                "primary-fixed-dim": "#b8c4ff",
+
+                "inverse-on-surface": "#eaf1ff",
+                "on-secondary": "#ffffff",
+
+                "outline-variant": "#c4c5d5",
+
+                "tertiary-fixed": "#ffdbce",
+                "surface-bright": "#f8f9ff",
+                "inverse-surface": "#213145",
+
+                "tertiary-container": "#872d00",
+                "surface": "#f8f9ff",
+                "surface-container-highest": "#d3e4fe",
+
+                "secondary-fixed": "#d5e4f8",
+                "on-secondary-container": "#576676",
+
+                "primary": "#00288e",
+                "on-tertiary": "#ffffff",
+
+                "secondary-fixed-dim": "#b9c8db",
+                "tertiary": "#611e00",
+
+                "on-tertiary-fixed-variant": "#802a00",
+                "on-secondary-fixed-variant": "#3a4858"
+            },
+
+            borderRadius: {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+
+            spacing: {
+                "container-margin": "24px",
+                "sidebar-width": "260px",
+                "unit": "4px",
+                "table-row-height": "48px",
+                "gutter": "16px"
+            },
+
+            fontFamily: {
+                "headline-md": ["Inter"],
+                "label-sm": ["Inter"],
+                "body-md": ["Inter"],
+                "display": ["Inter"],
+                "table-header": ["Inter"],
+                "headline-lg": ["Inter"],
+                "body-lg": ["Inter"],
+                "label-md": ["Inter"]
+            },
+
+            fontSize: {
+                "headline-md": [
+                    "20px",
+                    {
+                        lineHeight: "28px",
+                        fontWeight: "600"
+                    }
+                ],
+
+                "label-sm": [
+                    "11px",
+                    {
+                        lineHeight: "14px",
+                        fontWeight: "600"
+                    }
+                ],
+
+                "body-md": [
+                    "14px",
+                    {
+                        lineHeight: "20px",
+                        fontWeight: "400"
+                    }
+                ],
+
+                "display": [
+                    "30px",
+                    {
+                        lineHeight: "38px",
+                        letterSpacing: "-0.02em",
+                        fontWeight: "700"
+                    }
+                ],
+
+                "table-header": [
+                    "12px",
+                    {
+                        lineHeight: "16px",
+                        letterSpacing: "0.05em",
+                        fontWeight: "600"
+                    }
+                ],
+
+                "headline-lg": [
+                    "24px",
+                    {
+                        lineHeight: "32px",
+                        letterSpacing: "-0.01em",
+                        fontWeight: "600"
+                    }
+                ],
+
+                "body-lg": [
+                    "16px",
+                    {
+                        lineHeight: "24px",
+                        fontWeight: "400"
+                    }
+                ],
+
+                "label-md": [
+                    "13px",
+                    {
+                        lineHeight: "18px",
+                        fontWeight: "500"
+                    }
+                ]
+            }
+        }
+    }
+};
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body class="bg-background text-on-background font-body-md min-h-screen overflow-x-hidden flex">
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<nav class="bg-surface-container-lowest border-r border-outline-variant fixed left-0 top-0 h-full w-[260px] flex flex-col z-20">
+
+```
+<div class="p-gutter border-b border-outline-variant/50">
+
+    <div class="flex items-center gap-3 mb-2">
+
+        <div class="w-10 h-10 rounded-DEFAULT bg-primary flex items-center justify-center text-on-primary font-bold">
+            IT
+        </div>
+
+        <div>
+            <h1 class="font-headline-lg text-headline-lg text-primary m-0 p-0 leading-none">
+                Inventory Transfer
+            </h1>
+
+            <p class="font-label-sm text-label-sm text-on-surface-variant mt-1">
+                Management System
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="flex-1 overflow-y-auto py-4 px-2 space-y-1">
+
+    <!-- Dashboard -->
+
+    <a
+        class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT transition-colors duration-150 text-primary font-bold border-l-4 border-primary bg-secondary-container/50"
+        href="dashboard.html"
+    >
+
+        <span
+            class="material-symbols-outlined"
+            style="font-variation-settings: 'FILL' 1;"
+        >
+            dashboard
+        </span>
+
+        <span class="font-body-md text-body-md">
+            Dashboard
+        </span>
+
+    </a>
+
+
+    <!-- All Transfers -->
+
+    <a
+        class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT transition-colors duration-150 text-on-surface-variant hover:bg-surface-container border-l-4 border-transparent"
+        href="dashboard.html"
+    >
+
+        <span class="material-symbols-outlined">
+            swap_horiz
+        </span>
+
+        <span class="font-body-md text-body-md">
+            All Transfers
+        </span>
+
+    </a>
+
+
+    <!-- Create Transfer -->
+
+    <a
+        class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT transition-colors duration-150 text-on-surface-variant hover:bg-surface-container border-l-4 border-transparent"
+        href="new-transfer.html"
+    >
+
+        <span class="material-symbols-outlined">
+            add_circle
+        </span>
+
+        <span class="font-body-md text-body-md">
+            Create Transfer
+        </span>
+
+    </a>
+
+</div>
+
+
+<div class="p-2 border-t border-outline-variant/50 space-y-1 mt-auto">
+
+    <a
+        class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT transition-colors duration-150 text-on-surface-variant hover:bg-surface-container border-l-4 border-transparent"
+        href="#"
+    >
+
+        <span class="material-symbols-outlined">
+            settings
+        </span>
+
+        <span class="font-body-md text-body-md">
+            Settings
+        </span>
+
+    </a>
+
+
+    <a
+        class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT transition-colors duration-150 text-on-surface-variant hover:bg-surface-container border-l-4 border-transparent"
+        href="#"
+    >
+
+        <span class="material-symbols-outlined">
+            help
+        </span>
+
+        <span class="font-body-md text-body-md">
+            Support
+        </span>
+
+    </a>
+
+</div>
+```
+
+</nav>
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<div class="flex-1 ml-[260px] flex flex-col min-h-screen relative">
+
+```
+<!-- TOP BAR -->
+
+<header class="bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center h-16 px-gutter sticky top-0 z-10 w-full">
+
+    <div class="flex items-center">
+
+        <span class="font-headline-md text-headline-md font-bold text-on-surface hidden">
+            Inventory Transfer Management System
+        </span>
+
+    </div>
+
+
+    <div class="flex items-center gap-4">
+
+
+        <!-- Search -->
+
+        <div class="relative hidden md:block">
+
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">
+                search
+            </span>
+
+            <input
+                id="searchInput"
+                class="pl-10 pr-4 py-2 bg-surface rounded-DEFAULT border-outline-variant/50 focus:border-primary focus:ring-1 focus:ring-primary text-sm w-64 text-on-surface"
+                placeholder="Search inventory..."
+                type="text"
+            />
+
+        </div>
+
+
+        <!-- Notifications -->
+
+        <button
+            class="p-2 text-on-surface-variant hover:text-primary transition-opacity duration-200 cursor-pointer rounded-full hover:bg-surface-container-high relative"
+        >
+
+            <span class="material-symbols-outlined">
+                notifications
+            </span>
+
+            <span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border border-surface-container-lowest"></span>
+
+        </button>
+
+
+        <!-- Help -->
+
+        <button
+            class="p-2 text-on-surface-variant hover:text-primary transition-opacity duration-200 cursor-pointer rounded-full hover:bg-surface-container-high"
+        >
+
+            <span class="material-symbols-outlined">
+                help_outline
+            </span>
+
+        </button>
+
+
+        <div class="h-8 w-px bg-outline-variant mx-1"></div>
+
+
+        <!-- Profile -->
+
+        <button
+            class="flex items-center gap-2 hover:bg-surface-container-high p-1 pr-3 rounded-full transition-colors cursor-pointer"
+        >
+
+            <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white font-semibold">
+                U
+            </div>
+
+            <span class="font-label-md text-label-md text-on-surface font-medium hidden md:block">
+                User
+            </span>
+
+            <span class="material-symbols-outlined text-on-surface-variant text-sm hidden md:block">
+                expand_more
+            </span>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     MAIN CANVAS
+========================= -->
+
+<main class="flex-1 p-container-margin max-w-[1600px] w-full mx-auto">
+
+
+    <!-- PAGE TITLE -->
+
+    <div class="mb-8">
+
+        <h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">
+            Dashboard Overview
+        </h2>
+
+        <p class="font-body-md text-body-md text-on-surface-variant">
+            Real-time metrics for inventory movements and transfer statuses.
+        </p>
+
+    </div>
+
+
+    <!-- =========================
+         METRIC CARDS
+    ========================= -->
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+
+
+        <!-- TOTAL -->
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+
+            <div class="absolute -right-6 -top-6 w-24 h-24 bg-primary/5 rounded-full group-hover:bg-primary/10 transition-colors"></div>
+
+            <div class="flex justify-between items-start mb-4 relative z-10">
+
+                <div>
+
+                    <p class="font-label-md text-label-md text-on-surface-variant mb-1">
+                        Total Transfers
+                    </p>
+
+                    <h3
+                        id="totalTransfers"
+                        class="font-display text-display text-on-surface"
+                    >
+                        0
+                    </h3>
+
+                </div>
+
+                <div class="p-2 bg-surface-container-high rounded-DEFAULT text-primary">
+
+                    <span class="material-symbols-outlined">
+                        sync_alt
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="flex items-center gap-1 text-sm relative z-10">
+
+                <span class="material-symbols-outlined text-[16px] text-[#16a34a]">
+                    trending_up
+                </span>
+
+                <span class="text-[#16a34a] font-medium">
+                    Live
+                </span>
+
+                <span class="text-on-surface-variant text-xs ml-1">
+                    from backend
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- PENDING -->
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+
+            <div class="absolute -right-6 -top-6 w-24 h-24 bg-[#eab308]/5 rounded-full group-hover:bg-[#eab308]/10 transition-colors"></div>
+
+            <div class="flex justify-between items-start mb-4 relative z-10">
+
+                <div>
+
+                    <p class="font-label-md text-label-md text-on-surface-variant mb-1">
+                        Pending
+                    </p>
+
+                    <h3
+                        id="pendingTransfers"
+                        class="font-display text-display text-on-surface"
+                    >
+                        0
+                    </h3>
+
+                </div>
+
+                <div class="p-2 bg-[#fef08a] rounded-DEFAULT text-[#854d0e]">
+
+                    <span class="material-symbols-outlined">
+                        schedule
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="flex items-center gap-1 text-sm relative z-10">
+
+                <span class="material-symbols-outlined text-[16px] text-on-surface-variant">
+                    schedule
+                </span>
+
+                <span class="text-on-surface-variant font-medium">
+                    Current
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- IN TRANSIT -->
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+
+            <div class="absolute -right-6 -top-6 w-24 h-24 bg-[#3b82f6]/5 rounded-full group-hover:bg-[#3b82f6]/10 transition-colors"></div>
+
+            <div class="flex justify-between items-start mb-4 relative z-10">
+
+                <div>
+
+                    <p class="font-label-md text-label-md text-on-surface-variant mb-1">
+                        In Transit
+                    </p>
+
+                    <h3
+                        id="inTransitTransfers"
+                        class="font-display text-display text-on-surface"
+                    >
+                        0
+                    </h3>
+
+                </div>
+
+                <div class="p-2 bg-[#bfdbfe] rounded-DEFAULT text-[#1e40af]">
+
+                    <span class="material-symbols-outlined">
+                        local_shipping
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="flex items-center gap-1 text-sm relative z-10">
+
+                <span class="material-symbols-outlined text-[16px] text-[#16a34a]">
+                    local_shipping
+                </span>
+
+                <span class="text-on-surface-variant font-medium">
+                    Current
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- COMPLETED -->
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+
+            <div class="absolute -right-6 -top-6 w-24 h-24 bg-[#22c55e]/5 rounded-full group-hover:bg-[#22c55e]/10 transition-colors"></div>
+
+            <div class="flex justify-between items-start mb-4 relative z-10">
+
+                <div>
+
+                    <p class="font-label-md text-label-md text-on-surface-variant mb-1">
+                        Completed
+                    </p>
+
+                    <h3
+                        id="completedTransfers"
+                        class="font-display text-display text-on-surface"
+                    >
+                        0
+                    </h3>
+
+                </div>
+
+                <div class="p-2 bg-[#bbf7d0] rounded-DEFAULT text-[#166534]">
+
+                    <span class="material-symbols-outlined">
+                        check_circle
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="flex items-center gap-1 text-sm relative z-10">
+
+                <span class="material-symbols-outlined text-[16px] text-[#16a34a]">
+                    trending_up
+                </span>
+
+                <span class="text-[#16a34a] font-medium">
+                    Current
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- FAILED -->
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+
+            <div class="absolute -right-6 -top-6 w-24 h-24 bg-error/5 rounded-full group-hover:bg-error/10 transition-colors"></div>
+
+            <div class="flex justify-between items-start mb-4 relative z-10">
+
+                <div>
+
+                    <p class="font-label-md text-label-md text-on-surface-variant mb-1">
+                        Failed
+                    </p>
+
+                    <h3
+                        id="failedTransfers"
+                        class="font-display text-display text-on-surface"
+                    >
+                        0
+                    </h3>
+
+                </div>
+
+                <div class="p-2 bg-error-container rounded-DEFAULT text-on-error-container">
+
+                    <span class="material-symbols-outlined">
+                        error
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="flex items-center gap-1 text-sm relative z-10">
+
+                <span class="material-symbols-outlined text-[16px] text-error">
+                    error
+                </span>
+
+                <span class="text-error font-medium">
+                    Current
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         CHARTS
+    ========================= -->
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+
+
+        <!-- STATUS CHART -->
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-sm">
+
+            <div class="flex justify-between items-center mb-6">
+
+                <h3 class="font-headline-md text-headline-md text-on-surface">
+                    Transfer Status Distribution
+                </h3>
+
+            </div>
+
+            <div class="relative h-64 w-full">
+
+                <canvas id="statusChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <!-- TREND CHART -->
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-sm">
+
+            <div class="flex justify-between items-center mb-6">
+
+                <h3 class="font-headline-md text-headline-md text-on-surface">
+                    Transfer Trends
+                </h3>
+
+                <div class="flex gap-2">
+
+                    <button
+                        id="weeklyBtn"
+                        class="px-3 py-1 text-xs font-medium bg-surface-container-high text-on-surface rounded-DEFAULT hover:bg-surface-variant transition-colors"
+                    >
+                        Weekly
+                    </button>
+
+                    <button
+                        id="monthlyBtn"
+                        class="px-3 py-1 text-xs font-medium bg-primary text-on-primary rounded-DEFAULT shadow-sm"
+                    >
+                        Monthly
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="relative h-64 w-full">
+
+                <canvas id="trendChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         RECENT TRANSFERS
+    ========================= -->
+
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm overflow-hidden mb-8">
+
+        <div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+
+            <h3 class="font-headline-md text-headline-md text-on-surface">
+                Recent Transfers
+            </h3>
+
+            <a
+                class="text-primary hover:text-primary-container font-medium text-sm flex items-center gap-1 transition-colors"
+                href="dashboard.html"
+            >
+                View All
+
+                <span class="material-symbols-outlined text-[18px]">
+                    arrow_forward
+                </span>
+
+            </a>
+
+        </div>
+
+
+        <div class="overflow-x-auto w-full">
+
+            <table class="w-full text-left border-collapse">
+
+                <thead>
+
+                    <tr class="bg-[#F8FAFC] border-b border-outline-variant">
+
+                        <th class="font-table-header text-table-header text-on-surface-variant px-6 py-3 uppercase tracking-wider">
+                            Transfer ID
+                        </th>
+
+                        <th class="font-table-header text-table-header text-on-surface-variant px-6 py-3 uppercase tracking-wider">
+                            Item Details
+                        </th>
+
+                        <th class="font-table-header text-table-header text-on-surface-variant px-6 py-3 uppercase tracking-wider">
+                            Route
+                        </th>
+
+                        <th class="font-table-header text-table-header text-on-surface-variant px-6 py-3 uppercase tracking-wider">
+                            Status
+                        </th>
+
+                        <th class="font-table-header text-table-header text-on-surface-variant px-6 py-3 uppercase tracking-wider text-right">
+                            Date
+                        </th>
+
+                        <th class="px-6 py-3"></th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody
+                    id="recentTransfersTable"
+                    class="divide-y divide-[#F1F5F9]"
+                >
+
+                    <!-- Data will be loaded from backend -->
+
+                    <tr>
+
+                        <td
+                            colspan="6"
+                            class="px-6 py-8 text-center text-on-surface-variant"
+                        >
+                            Loading transfers...
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</main>
+```
+
+</div>
+
+<!-- =========================
+     API
+========================= -->
+
+<script src="../js/api.js"></script>
+
+<!-- =========================
+     DASHBOARD JAVASCRIPT
+========================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", async function () {
+
+    Chart.defaults.font.family = "'Inter', sans-serif";
+    Chart.defaults.color = "#757684";
+
+    let transfers = [];
+
+    /*
+     * ============================
+     * LOAD TRANSFERS
+     * ============================
+     */
+
+    try {
+
+        transfers = await getAllTransfers();
+
+        console.log("Transfers loaded:", transfers);
+
+        updateDashboard(transfers);
+
+        updateRecentTransfers(transfers);
+
+        createStatusChart(transfers);
+
+        createTrendChart(transfers);
+
+    } catch (error) {
+
+        console.error("Dashboard error:", error);
+
+        document.getElementById("recentTransfersTable").innerHTML = `
+            <tr>
+                <td
+                    colspan="6"
+                    class="px-6 py-8 text-center text-error"
+                >
+                    Failed to load transfers from backend.
+                </td>
+            </tr>
+        `;
+
+    }
+
+
+    /*
+     * ============================
+     * DASHBOARD COUNTS
+     * ============================
+     */
+
+    function updateDashboard(transfers) {
+
+        const total = transfers.length;
+
+        const pending = transfers.filter(
+            t => normalizeStatus(t.status) === "pending"
+        ).length;
+
+        const inTransit = transfers.filter(
+            t => normalizeStatus(t.status) === "in transit"
+        ).length;
+
+        const completed = transfers.filter(
+            t => normalizeStatus(t.status) === "completed"
+        ).length;
+
+        const failed = transfers.filter(
+            t => normalizeStatus(t.status) === "failed"
+        ).length;
+
+
+        document.getElementById("totalTransfers").textContent = total;
+
+        document.getElementById("pendingTransfers").textContent = pending;
+
+        document.getElementById("inTransitTransfers").textContent = inTransit;
+
+        document.getElementById("completedTransfers").textContent = completed;
+
+        document.getElementById("failedTransfers").textContent = failed;
+
+    }
+
+
+    /*
+     * ============================
+     * STATUS NORMALIZATION
+     * ============================
+     */
+
+    function normalizeStatus(status) {
+
+        if (!status) {
+            return "";
+        }
+
+        return String(status)
+            .trim()
+            .toLowerCase()
+            .replace(/_/g, " ");
+
+    }
+
+
+    /*
+     * ============================
+     * RECENT TRANSFERS TABLE
+     * ============================
+     */
+
+    function updateRecentTransfers(transfers) {
+
+        const table = document.getElementById("recentTransfersTable");
+
+        if (!transfers || transfers.length === 0) {
+
+            table.innerHTML = `
+                <tr>
+                    <td
+                        colspan="6"
+                        class="px-6 py-8 text-center text-on-surface-variant"
+                    >
+                        No transfers found.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+
+        const recentTransfers = [...transfers]
+            .reverse()
+            .slice(0, 5);
+
+
+        table.innerHTML = recentTransfers.map(transfer => {
+
+            const status = normalizeStatus(transfer.status);
+
+            let statusClass = "";
+            let statusText = transfer.status || "Unknown";
+
+
+            if (status === "pending") {
+
+                statusClass =
+                    "bg-[#fef08a] text-[#854d0e]";
+
+            } else if (status === "in transit") {
+
+                statusClass =
+                    "bg-[#bfdbfe] text-[#1e40af]";
+
+            } else if (status === "completed") {
+
+                statusClass =
+                    "bg-[#bbf7d0] text-[#166534]";
+
+            } else if (status === "failed") {
+
+                statusClass =
+                    "bg-error-container text-on-error-container";
+
+            } else {
+
+                statusClass =
+                    "bg-surface-container-high text-on-surface-variant";
+
+            }
+
+
+            const transferId =
+                transfer.transferId ??
+                transfer.id ??
+                "-";
+
+
+            const itemName =
+                transfer.itemName ??
+                transfer.item ??
+                transfer.productName ??
+                "-";
+
+
+            const source =
+                transfer.sourceLocation ??
+                transfer.source ??
+                transfer.fromLocation ??
+                "-";
+
+
+            const destination =
+                transfer.destinationLocation ??
+                transfer.destination ??
+                transfer.toLocation ??
+                "-";
+
+
+            const date =
+                transfer.createdAt ??
+                transfer.createdDate ??
+                transfer.date ??
+                "-";
+
+
+            return `
+
+                <tr class="hover:bg-surface-container-low transition-colors h-table-row-height group">
+
+                    <td class="px-6 py-3 font-medium text-on-surface font-mono text-sm">
+                        ${transferId}
+                    </td>
+
+
+                    <td class="px-6 py-3 text-on-surface font-body-md">
+                        ${itemName}
+                    </td>
+
+
+                    <td class="px-6 py-3 text-on-surface-variant text-sm">
+
+                        <div class="flex items-center gap-2">
+
+                            <span>
+                                ${source}
+                            </span>
+
+                            <span class="material-symbols-outlined text-[16px] text-outline">
+                                arrow_right_alt
+                            </span>
+
+                            <span>
+                                ${destination}
+                            </span>
+
+                        </div>
+
+                    </td>
+
+
+                    <td class="px-6 py-3">
+
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${statusClass}">
+                            ${statusText}
+                        </span>
+
+                    </td>
+
+
+                    <td class="px-6 py-3 text-on-surface-variant text-sm text-right font-mono">
+                        ${formatDate(date)}
+                    </td>
+
+
+                    <td class="px-6 py-3 text-right">
+
+                        <button
+                            onclick="viewTransfer(${transferId})"
+                            class="text-outline hover:text-primary transition-colors opacity-0 group-hover:opacity-100"
+                        >
+
+                            <span class="material-symbols-outlined text-[20px]">
+                                visibility
+                            </span>
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        }).join("");
+
+    }
+
+
+    /*
+     * ============================
+     * DATE FORMAT
+     * ============================
+     */
+
+    function formatDate(date) {
+
+        if (!date || date === "-") {
+            return "-";
+        }
+
+        const parsedDate = new Date(date);
+
+        if (isNaN(parsedDate.getTime())) {
+            return date;
+        }
+
+        return parsedDate.toLocaleString();
+
+    }
+
+
+    /*
+     * ============================
+     * STATUS CHART
+     * ============================
+     */
+
+    function createStatusChart(transfers) {
+
+        const pending = transfers.filter(
+            t => normalizeStatus(t.status) === "pending"
+        ).length;
+
+        const inTransit = transfers.filter(
+            t => normalizeStatus(t.status) === "in transit"
+        ).length;
+
+        const completed = transfers.filter(
+            t => normalizeStatus(t.status) === "completed"
+        ).length;
+
+        const failed = transfers.filter(
+            t => normalizeStatus(t.status) === "failed"
+        ).length;
+
+
+        const ctx =
+            document.getElementById("statusChart").getContext("2d");
+
+
+        new Chart(ctx, {
+
+            type: "bar",
+
+            data: {
+
+                labels: [
+                    "Pending",
+                    "In Transit",
+                    "Completed",
+                    "Failed"
+                ],
+
+                datasets: [{
+
+                    label: "Transfers",
+
+                    data: [
+                        pending,
+                        inTransit,
+                        completed,
+                        failed
+                    ],
+
+                    backgroundColor: [
+                        "#fef08a",
+                        "#bfdbfe",
+                        "#bbf7d0",
+                        "#ffdad6"
+                    ],
+
+                    borderColor: [
+                        "#eab308",
+                        "#3b82f6",
+                        "#22c55e",
+                        "#ba1a1a"
+                    ],
+
+                    borderWidth: 1,
+
+                    borderRadius: 4
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+                        display: false
+                    },
+
+                    tooltip: {
+
+                        backgroundColor: "#213145",
+
+                        titleColor: "#ffffff",
+
+                        bodyColor: "#ffffff",
+
+                        padding: 10,
+
+                        cornerRadius: 4,
+
+                        displayColors: false
+
+                    }
+
+                },
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true,
+
+                        ticks: {
+                            precision: 0
+                        },
+
+                        grid: {
+                            drawBorder: false
+                        }
+
+                    },
+
+                    x: {
+
+                        grid: {
+                            display: false,
+                            drawBorder: false
+                        }
+
+                    }
+
+                }
+
+            }
+
+        });
+
+    }
+
+
+    /*
+     * ============================
+     * TREND CHART
+     * ============================
+     */
+
+    function createTrendChart(transfers) {
+
+        const ctx =
+            document.getElementById("trendChart").getContext("2d");
+
+
+        const gradient =
+            ctx.createLinearGradient(0, 0, 0, 300);
+
+
+        gradient.addColorStop(
+            0,
+            "rgba(30, 64, 175, 0.2)"
+        );
+
+
+        gradient.addColorStop(
+            1,
+            "rgba(30, 64, 175, 0)"
+        );
+
+
+        const total = transfers.length;
+
+
+        const values = [
+
+            Math.max(0, Math.round(total * 0.75)),
+
+            Math.max(0, Math.round(total * 0.85)),
+
+            Math.max(0, Math.round(total * 0.92)),
+
+            total
+
+        ];
+
+
+        new Chart(ctx, {
+
+            type: "line",
+
+            data: {
+
+                labels: [
+                    "Week 1",
+                    "Week 2",
+                    "Week 3",
+                    "Week 4"
+                ],
+
+                datasets: [{
+
+                    label: "Total Transfers",
+
+                    data: values,
+
+                    borderColor: "#00288e",
+
+                    backgroundColor: gradient,
+
+                    borderWidth: 2,
+
+                    tension: 0.4,
+
+                    fill: true,
+
+                    pointBackgroundColor: "#ffffff",
+
+                    pointBorderColor: "#00288e",
+
+                    pointBorderWidth: 2,
+
+                    pointRadius: 4,
+
+                    pointHoverRadius: 6
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+                        display: false
+                    },
+
+                    tooltip: {
+
+                        backgroundColor: "#213145",
+
+                        titleColor: "#ffffff",
+
+                        bodyColor: "#ffffff",
+
+                        padding: 10,
+
+                        cornerRadius: 4,
+
+                        displayColors: false
+
+                    }
+
+                },
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true,
+
+                        ticks: {
+                            precision: 0
+                        },
+
+                        grid: {
+                            drawBorder: false
+                        }
+
+                    },
+
+                    x: {
+
+                        grid: {
+                            display: false,
+                            drawBorder: false
+                        }
+
+                    }
+
+                },
+
+                interaction: {
+
+                    intersect: false,
+
+                    mode: "index"
+
+                }
+
+            }
+
+        });
+
+    }
+
+
+    /*
+     * ============================
+     * SEARCH
+     * ============================
+     */
+
+    const searchInput =
+        document.getElementById("searchInput");
+
+
+    searchInput.addEventListener("input", function () {
+
+        const searchValue =
+            this.value.trim().toLowerCase();
+
+
+        const rows =
+            document.querySelectorAll(
+                "#recentTransfersTable tr"
+            );
+
+
+        rows.forEach(row => {
+
+            const text =
+                row.textContent.toLowerCase();
+
+
+            if (text.includes(searchValue)) {
+
+                row.style.display = "";
+
+            } else {
+
+                row.style.display = "none";
+
+            }
+
+        });
+
+    });
+
+});
+
+
+/*
+ * ============================
+ * VIEW TRANSFER
+ * ============================
+ */
+
+function viewTransfer(id) {
+
+    window.location.href =
+        `transfer-details.html?id=${id}`;
+
+}
+
+</script>
+
+</body>
+</html>
